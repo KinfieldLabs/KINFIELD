@@ -183,17 +183,27 @@ export default function Home() {
           className="mx-auto grid min-h-[100svh] max-w-[1280px] items-center px-6 pb-16 pt-32 lg:grid-cols-[1.35fr_1fr]"
         >
           <div>
-            <InView onMount>
+            <InView onMount className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a
                 href="https://hyperliquid.xyz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="reveal group mb-8 inline-flex items-center gap-2.5 text-muted transition-colors duration-300 hover:text-cream"
+                className="reveal group inline-flex items-center gap-2.5 text-muted transition-colors duration-300 hover:text-cream"
                 style={i(0)}
               >
                 <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-cyan" />
                 <span className="t-label">Powered by Hyperliquid</span>
                 <HyperliquidMark className="h-[17px] w-auto text-[#97fce4] transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-110" />
+              </a>
+              <a
+                href="https://elysium.kinetiq.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reveal group inline-flex items-center gap-2.5 text-muted transition-colors duration-300 hover:text-cream"
+                style={i(1)}
+              >
+                <span aria-hidden className="hidden h-4 w-px bg-line sm:block" />
+                <span className="t-label">Launching on Elysium</span>
               </a>
             </InView>
             <Lines as="h1" onMount className="t-display lg:whitespace-nowrap" lines={["Teach agents", "to trade."]} delay={150} />
