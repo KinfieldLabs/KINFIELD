@@ -13,6 +13,14 @@ const FAQ: [string, ReactNode][] = [
     "No. Kinfield reads Hyperliquid's public market data. You never connect a wallet.",
   ],
   [
+    "What is Elysium, and how does Kinfield use it?",
+    <>
+      <a href="https://elysium.kinetiq.xyz/docs/what-is-elysium">Elysium</a> is a high-performance layer 2 for
+      Hyperliquid, built by Kinetiq. Kinfield is launching on Elysium. The simulator&apos;s prices still come straight
+      from Hyperliquid, and you don&apos;t need a wallet or any Elysium account to use Kinfield.
+    </>,
+  ],
+  [
     "Why would a real order fill differently?",
     <>
       Simulated orders fill in full at one price, market orders at the mid, with no slippage, partial fills or funding.
