@@ -160,6 +160,7 @@ const FOOTER_LINKS: { label: string; href?: string }[] = [
   { label: "X", href: "https://x.com/kinfieldlabs" },
   { label: "GitHub", href: "https://github.com/KinfieldLabs/KINFIELD" },
   { label: "Kinfield Datasets", href: "https://github.com/KinfieldLabs/kinfield-datasets" },
+  { label: "Elysium", href: "https://elysium.kinetiq.xyz" },
   { label: "Simulator", href: "/simulate" },
   { label: "Docs", href: "/docs" },
   { label: "Privacy Policy", href: "/privacy" },
