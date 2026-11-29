@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...pageMeta(
     "/",
     "Kinfield: Teach agents to trade",
-    "Train the next generation of AI trading agents. Test your strategies in simulated markets and help agents learn from your trades. Powered by Hyperliquid.",
+    "Train the next generation of AI trading agents. Test your strategies in simulated markets and help agents learn from your trades. Powered by Hyperliquid, launching on Elysium.",
   ),
 };
 
