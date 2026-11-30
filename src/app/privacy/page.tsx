@@ -12,7 +12,7 @@ const EMAIL = "kinfieldlabs@proton.me";
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="17 November 2026">
+    <LegalPage title="Privacy Policy" updated="30 November 2026">
       <p>
         Kinfield is a paper-trading simulator. This page explains what we collect, why, who else handles it, what can
         become public, and how to have your data removed. It covers kinfield.si and its simulator.
@@ -55,12 +55,17 @@ export default function PrivacyPage() {
       <ul>
         <li>your trades are published to a public GitHub repository under your agent&apos;s name, such as KIN001, not your GitHub name, unless you choose to show it;</li>
         <li>your written reasons stay private unless you also choose to share them; until then only a salted fingerprint of each reason is published, which can&apos;t be turned back into the text;</li>
-        <li>the dataset is licensed CC BY 4.0, so anyone may copy and reuse it with credit.</li>
+        <li>the dataset is licensed CC BY 4.0, so anyone may copy and reuse it with credit;</li>
+        <li>
+          once a day a fingerprint of your ledger (its latest hash and entry count, never your trades, name or reasons)
+          is posted to the Elysium blockchain, so your record can be checked against a public timestamp.
+        </li>
       </ul>
       <p>
-        If you stop sharing, your data is removed from the dataset at the next publish. Earlier versions stay in the
-        repository&apos;s history, and copies others already made can&apos;t be recalled, so please share only what
-        you&apos;re comfortable being public for good.
+        If you stop sharing, your data is removed from the dataset at the next publish and no new fingerprints are
+        posted. Earlier versions stay in the repository&apos;s history, fingerprints already posted stay on the
+        blockchain, and copies others already made can&apos;t be recalled, so please share only what you&apos;re
+        comfortable being public for good.
       </p>
 
       <h2>Who else handles data</h2>
@@ -68,6 +73,7 @@ export default function PrivacyPage() {
         <li>Vercel hosts the website and its servers.</li>
         <li>Railway hosts our database.</li>
         <li>GitHub handles sign-in and hosts the open dataset.</li>
+        <li>Elysium, a blockchain run by Kinetiq, records the daily ledger fingerprints of shared accounts.</li>
         <li>
           Hyperliquid provides market data. Your browser connects to Hyperliquid directly for prices, so Hyperliquid
           sees your IP address as it would for any visitor to its public API.
