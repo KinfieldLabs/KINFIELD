@@ -41,8 +41,8 @@ function Anchored({ a }: { a: NonNullable<AgentProfile["anchor"]> }) {
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-mist">
         <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden />
         <span className="font-semibold text-cream">Anchored on {a.network}</span>
-        <span>
-          · {a.entries} ledger entr{a.entries === 1 ? "y" : "ies"} · {fmtDateTime(a.at)}
+        <span className="text-muted">
+          {a.entries} ledger entr{a.entries === 1 ? "y" : "ies"} · {fmtDateTime(a.at)}
         </span>
         {a.txUrl && (
           <a href={a.txUrl} target="_blank" rel="noreferrer" className="text-cyan underline-offset-2 hover:underline">
