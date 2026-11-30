@@ -166,7 +166,7 @@ const FOOTER_LINKS: { label: string; href?: string }[] = [
   { label: "Docs", href: "/docs" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Use", href: "/terms" },
-  { label: "DexScreener" },
+  { label: "DexScreener", href: "https://dexscreener.com/elysium/0x06ef27ed7cea1aa451304fd412b9689bf69246eb87d3837f16a53344a91d2cde" },
 ];
 
 export default function Home() {
