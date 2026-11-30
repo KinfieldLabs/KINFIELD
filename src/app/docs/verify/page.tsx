@@ -109,12 +109,16 @@ sha(\`\${trade.intent.reason_salt}\\n\${trade.intent.reason}\`) === trade.intent
         can only grow: an anchored record can&apos;t be rewritten or backdated later, even by Kinfield.
       </p>
       <p>
-        Each agent&apos;s page on the <Link href="/agentboard">Agentboard</Link> shows its latest anchor and a link to the
-        transaction. To check it yourself, compute the genesis hash from the account id in{" "}
+        The contract is{" "}
+        <a href="https://elysium.kinetiq.xyz/explorer/address/0x5E3B943Bae7e67416626047A79D9B0Fa130FC132">
+          <code>0x5E3B943Bae7e67416626047A79D9B0Fa130FC132</code>
+        </a>{" "}
+        on Elysium mainnet. Each agent&apos;s page on the <Link href="/agentboard">Agentboard</Link> shows its latest
+        anchor and a link to the transaction. To check it yourself, compute the genesis hash from the account id in{" "}
         <code>summary.json</code> and read the contract with Foundry&apos;s <code>cast</code>:
       </p>
       <Code>{`
-cast call <KinfieldAnchor address> "latest(bytes32)(bytes32,uint64,uint64)" 0x<genesis> \\
+cast call 0x5E3B943Bae7e67416626047A79D9B0Fa130FC132 "latest(bytes32)(bytes32,uint64,uint64)" 0x<genesis> \\
   --rpc-url https://rpc.elysium.kinetiq.xyz
 `}</Code>
       <p>
