@@ -174,10 +174,16 @@ export interface AccountAnchor {
 export async function latestAnchor(accountId: string): Promise<AccountAnchor | null> {
   const target = anchorTarget();
   if (!target) return null;
-  const [r] = await db()`
+  // An anchor is extra: if it can't be read, the page still renders without it
+  const r = await db()`
     select head, entries, anchored_at, tx_hash from ledger_anchors
     where account_id = ${accountId} and chain_id = ${target.chainId} and contract = ${target.contract}
-    order by id desc limit 1`;
+    order by id desc limit 1`
+    .then(([row]) => row)
+    .catch((e) => {
+      console.error("reading ledger anchor failed:", e);
+      return null;
+    });
   if (!r) return null;
   return {
     head: r.head,
