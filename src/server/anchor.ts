@@ -194,3 +194,25 @@ export async function latestAnchor(accountId: string): Promise<AccountAnchor | n
     network: target.network,
   };
 }
+
+/** Whether anchoring is on and how its last run went, safe to show publicly (no URLs or keys). */
+export async function anchorStatus() {
+  const target = anchorTarget();
+  if (!target) return { configured: false };
+  const scrub = (m: string | null) => m?.replace(/\b[a-z]+:\/\/\S+/gi, "<url>").slice(0, 300) ?? null;
+  const last = await db()`select started_at, finished_at, accounts, tx_hash, error from anchor_runs order by id desc limit 1`
+    .then(([r]) =>
+      r
+        ? { startedAt: r.started_at, finishedAt: r.finished_at, ledgers: r.accounts, tx: r.tx_hash, error: scrub(r.error) }
+        : null,
+    )
+    .catch((e: { code?: string; message?: string }) => ({ unreadable: e.code ?? "error", error: scrub(e.message ?? null) }));
+  return {
+    configured: true,
+    keySet: !!process.env.ANCHOR_PRIVATE_KEY?.trim(),
+    network: target.network,
+    chainId: target.chainId,
+    contract: target.contract,
+    lastRun: last,
+  };
+}

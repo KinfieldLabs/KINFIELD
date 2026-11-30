@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db, hasDb } from "@/server/db";
 import { fillPrice } from "@/server/market";
+import { anchorStatus } from "@/server/anchor";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,8 @@ export async function GET() {
   const dbMs: number[] = [];
   if (hasDb()) for (let i = 0; i < 3; i++) dbMs.push(await time(() => db()`select 1`));
   const hyperliquidMs = [await time(() => fillPrice("BTC")), await time(() => fillPrice("BTC"))];
-  const body = { region: process.env.VERCEL_REGION ?? "local", dbMs, hyperliquidMs };
+  const anchoring = hasDb() ? await anchorStatus() : { configured: false };
+  const body = { region: process.env.VERCEL_REGION ?? "local", dbMs, hyperliquidMs, anchoring };
   cached = { at: Date.now(), body };
   return NextResponse.json(body);
 }
