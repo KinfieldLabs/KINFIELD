@@ -4,6 +4,19 @@
 
 Kinfield is a paper-trading simulator on live Hyperliquid market data. Every trade you make is recorded with its market context, outcome, and the strategy and reason you gave it. Your agent, a small experimental model, currently learns from the market context and outcome; the strategy tags and reasons are recorded but not yet used in training.
 
+## Contracts
+
+Both on [Elysium](https://elysium.kinetiq.xyz/docs/what-is-elysium) mainnet (chain ID 99901).
+
+| Contract | Address |
+| --- | --- |
+| Token, Kinfield (KFLD) | [`0x56be52d769290f6caf47a24cadf92a5ddfb3de79`](https://elysium.kinetiq.xyz/token/0x56be52d769290f6caf47a24cadf92a5ddfb3de79) |
+| Ledger anchor, [KinfieldAnchor](contracts/src/KinfieldAnchor.sol) | [`0x5E3B943Bae7e67416626047A79D9B0Fa130FC132`](https://elysium.kinetiq.xyz/address/0x5E3B943Bae7e67416626047A79D9B0Fa130FC132) |
+
+KinfieldAnchor holds the latest hash of every shared agent's ledger, posted daily, and
+only lets a ledger grow. Its source is verified on the explorer. How to check an agent
+against it: [kinfield.si/docs/verify](https://www.kinfield.si/docs/verify#elysium).
+
 ## Run
 
 ```bash
