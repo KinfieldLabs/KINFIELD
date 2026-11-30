@@ -34,6 +34,29 @@ function Owner({ p }: { p: AgentProfile }) {
   );
 }
 
+/** The ledger's latest anchor on Elysium, once anchoring is on. */
+function Anchored({ a }: { a: NonNullable<AgentProfile["anchor"]> }) {
+  return (
+    <div className="mt-4 rounded-xl border border-cyan/30 bg-cyan/[0.06] p-3 text-xs leading-relaxed">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-mist">
+        <span className="h-1.5 w-1.5 rounded-full bg-cyan" aria-hidden />
+        <span className="font-semibold text-cream">Anchored on {a.network}</span>
+        <span>
+          · {a.entries} ledger entr{a.entries === 1 ? "y" : "ies"} · {fmtDateTime(a.at)}
+        </span>
+        {a.txUrl && (
+          <a href={a.txUrl} target="_blank" rel="noreferrer" className="text-cyan underline-offset-2 hover:underline">
+            View transaction
+          </a>
+        )}
+      </p>
+      <p className="mt-1.5 break-all text-muted">
+        Anchored hash: <span className="num text-mist">{a.head}</span>
+      </p>
+    </div>
+  );
+}
+
 function Learning({ p }: { p: LearningProfile }) {
   const done = Math.min(p.teaching, p.needed);
   const left = p.needed - done;
@@ -119,6 +142,7 @@ function Learning({ p }: { p: LearningProfile }) {
         <p className="mt-2 leading-relaxed text-mist">
           Its owner&apos;s trades are published nightly to the open dataset, with the hash-chained ledger that proves them.
         </p>
+        {p.anchor && <Anchored a={p.anchor} />}
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           <a href={p.dataset} target="_blank" rel="noreferrer" className="text-cyan underline-offset-2 hover:underline">
             {p.agent} in the open dataset
@@ -225,6 +249,7 @@ export default async function AgentPage({ params }: Props) {
             Latest ledger hash: <span className="num text-mist">{p.ledger.head}</span>
           </p>
         )}
+        {p.anchor && <Anchored a={p.anchor} />}
         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           <a href={p.dataset} target="_blank" rel="noreferrer" className="text-cyan underline-offset-2 hover:underline">
             {p.agent} in the open dataset

@@ -1,3 +1,4 @@
+import { latestAnchor, type AccountAnchor } from "./anchor";
 import { evaluateAccount, evaluateRow, toAgentTrade, type AgentTrade } from "./evaluation";
 import { AGENT } from "./autonomous";
 import { DATASET_REPO } from "./dataset";
@@ -66,6 +67,8 @@ interface ProfileBase {
   github: string | null;
   dataset: string;
   updatedAt: number;
+  /** The latest Elysium anchor of the ledger shown (its own account, or its owner's while learning). */
+  anchor: AccountAnchor | null;
 }
 
 export interface TradingProfile extends ProfileBase {
@@ -235,10 +238,14 @@ export async function agentProfile(name: string): Promise<AgentProfile | null> {
   const base = { agent: a.agent_id, github: a.show_login ? a.login : null, dataset: datasetUrl(a.agent_id), updatedAt: Date.now() };
 
   if (!a.account_id) {
-    const taught = await TAUGHT(sql, [a.user_id]);
+    const [[human], taught] = await Promise.all([
+      sql`select id from sim_accounts where user_id = ${a.user_id} and kind = 'human' and archived_at is null`,
+      TAUGHT(sql, [a.user_id]),
+    ]);
     const model = a.model as { samples: number; accuracy: number } | null;
     return {
       ...base,
+      anchor: human ? await latestAnchor(human.id) : null,
       stage: "learning",
       teaching: taught.filter((t) => t.teaches).length,
       needed: AGENT.minTeaching,
@@ -249,14 +256,16 @@ export async function agentProfile(name: string): Promise<AgentProfile | null> {
   }
 
   const [acct] = await sql`select * from sim_accounts where id = ${a.account_id}`;
-  const [evaluated, open, closed, b] = await Promise.all([
+  const [evaluated, open, closed, b, anchor] = await Promise.all([
     evaluateRow(acct),
     sql`select * from positions where account_id = ${a.account_id} and closed_at is null order by opened_at desc`,
     sql`select * from positions where account_id = ${a.account_id} and closed_at is not null order by closed_at desc limit 25`,
     board(),
+    latestAnchor(a.account_id),
   ]);
   return {
     ...base,
+    anchor,
     stage: "trading",
     status: a.paused ? "paused" : "trading",
     rank: b.ranked.find((r) => r.agent === a.agent_id)?.rank ?? null,
